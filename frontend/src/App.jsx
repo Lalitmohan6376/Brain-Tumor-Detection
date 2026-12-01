@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const API_URL = (
+  import.meta.env.VITE_API_URL || "https://brain-tumor-detection-40ad.onrender.com"
+).replace(/\/+$/, "");
 
 function formatClassName(name) {
   return String(name || "")
