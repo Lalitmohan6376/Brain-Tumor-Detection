@@ -1,7 +1,14 @@
 
-import tensorflow as tf
+import os
+
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import tensorflow as tf
 import numpy as np
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 
 def generate_gradcam(model, image):
@@ -30,11 +37,14 @@ def generate_gradcam(model, image):
     heatmap = tf.maximum(heatmap, 0)
     heatmap = heatmap / (tf.reduce_max(heatmap) + 1e-8)
 
+    os.makedirs(STATIC_DIR, exist_ok=True)
+    heatmap_path = os.path.join(STATIC_DIR, "heatmap.png")
+
     plt.figure(figsize=(5, 5))
     plt.imshow(image[0].astype("uint8"))
     plt.imshow(tf.image.resize(heatmap[..., None], (224, 224)).numpy().squeeze(), cmap="jet", alpha=0.4)
     plt.axis("off")
-    plt.savefig("static/heatmap.png", bbox_inches="tight", pad_inches=0)
-    plt.close()
+    plt.savefig(heatmap_path, bbox_inches="tight", pad_inches=0)
+    plt.close("all")
 
     return "static/heatmap.png"
